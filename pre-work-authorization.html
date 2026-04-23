@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-Work Authorization Checklist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-badge">HSE</div>
+      <div>
+        <div>
+
+  <a href="index.html" class="back-btn">
+     Back to Procedure
+  </a>
+
+  <h1>Pre-Work Authorization Checklist</h1>
+  
+  <p>Working at Heights · Digital Pre-Start Control Form</p>
+</div>
+      </div>
+    </div>
+    <button id="downloadSummary" class="ghost-btn" type="button">Download Summary</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="hero-text">
+        <span class="eyebrow">Before work begins</span>
+        <h2>Authorize the job only when the site, team, equipment, and emergency readiness are under control.</h2>
+        <p>
+          This checklist is designed for work at heights in an HSE environment. Complete the job details,
+          answer the critical authorization questions, record any failures, and sign before allowing the task to begin.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Checklist status</span>
+          <strong id="statusChip">In Progress</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Risk focus</span>
+          <strong>Falls · Dropped Objects · Unsafe Access</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-card sticky-card">
+      <div class="progress-top">
+        <div>
+          <span class="eyebrow">Completion tracker</span>
+          <h3>Checklist Progress</h3>
+        </div>
+        <div class="progress-meta">
+          <strong id="progressPercent">0%</strong>
+          <span id="progressLabel">Not started</span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="progress-hint" id="progressHint"></div>
+    </section>
+
+    <form id="checklistForm" class="content-grid" novalidate>
+      <section class="panel glass panel-span-2">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Section A</span>
+            <h3>Job Information</h3>
+          </div>
+          <span class="panel-pill">Required</span>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Employee / Team Leader Name *</span>
+            <input type="text" name="teamLeader" required placeholder="Enter full name" />
+          </label>
+          <label class="field">
+            <span>Date *</span>
+            <input type="date" name="date" required />
+          </label>
+          <label class="field">
+            <span>Site Name / Location *</span>
+            <input type="text" name="site" required placeholder="Example: Rooftop Plant Area" />
+          </label>
+          <label class="field">
+            <span>Supervisor *</span>
+            <input type="text" name="supervisor" required placeholder="Supervisor name" />
+          </label>
+          <label class="field field-span-2">
+            <span>Task Description *</span>
+            <textarea name="task" required placeholder="Describe the work at heights activity"></textarea>
+          </label>
+          <label class="field">
+            <span>Estimated Height Range *</span>
+            <select name="height" required>
+              <option value="">Choose a height range</option>
+              <option>Below 2m</option>
+              <option>2m - 5m</option>
+              <option>5m - 10m</option>
+              <option>10m+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Access Method *</span>
+            <select name="accessMethod" required>
+              <option value="">Choose an access method</option>
+              <option>Ladder</option>
+              <option>Scaffold</option>
+              <option>MEWP / Elevated Platform</option>
+              <option>Roof Access</option>
+              <option>Tower / Structure</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Weather Condition *</span>
+            <select name="weather" required>
+              <option value="">Choose current weather</option>
+              <option>Clear / Safe</option>
+              <option>Windy</option>
+              <option>Rain</option>
+              <option>Lightning Risk</option>
+              <option>Poor Visibility</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Permit Number</span>
+            <input type="text" name="permitNumber" placeholder="Optional permit reference" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel glass panel-span-2">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Section B</span>
+            <h3>Authorization Questions</h3>
+          </div>
+          <span class="panel-pill orange">Critical Controls</span>
+        </div>
+
+        <div class="question-grid">
+          <article class="question-card" data-question="permitApproved">
+            <div class="question-head">
+              <h4>1. Is the work at heights permit approved? *</h4>
+              <span class="risk-tag">Authorization</span>
+            </div>
+            <p>No work should begin until the correct permit or approval requirement has been satisfied.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="permitApproved" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="permitApproved" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="permitApproved_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="riskAssessment">
+            <div class="question-head">
+              <h4>2. Has the risk assessment been completed and explained to the team? *</h4>
+              <span class="risk-tag">Hazard Control</span>
+            </div>
+            <p>All workers must understand the hazards, control measures, and stop-work conditions.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="riskAssessment" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="riskAssessment" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="riskAssessment_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="competentWorkers">
+            <div class="question-head">
+              <h4>3. Are all workers trained, medically fit, and competent for the task? *</h4>
+              <span class="risk-tag">Competence</span>
+            </div>
+            <p>Only authorized and fit personnel should work at height or assist with critical controls.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="competentWorkers" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="competentWorkers" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="competentWorkers_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="ppeInspected">
+            <div class="question-head">
+              <h4>4. Has PPE and fall protection equipment been inspected before use? *</h4>
+              <span class="risk-tag">Equipment</span>
+            </div>
+            <p>Harnesses, lanyards, connectors, helmets, and footwear must be checked and suitable.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="ppeInspected" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="ppeInspected" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="ppeInspected_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="accessSafe">
+            <div class="question-head">
+              <h4>5. Are the access method and anchor points safe and suitable? *</h4>
+              <span class="risk-tag">Access</span>
+            </div>
+            <p>Ensure the ladder, scaffold, platform, roof access, or anchor system is safe for the job.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="accessSafe" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="accessSafe" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="accessSafe_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="weatherSafe">
+            <div class="question-head">
+              <h4>6. Are weather and environmental conditions safe to continue? *</h4>
+              <span class="risk-tag">Environment</span>
+            </div>
+            <p>Stop work in unsafe wind, rain, poor visibility, lightning risk, or unstable footing conditions.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="weatherSafe" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="weatherSafe" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="weatherSafe_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="dropZone">
+            <div class="question-head">
+              <h4>7. Is the work area barricaded and protected from falling-object risk? *</h4>
+              <span class="risk-tag">Area Control</span>
+            </div>
+            <p>Confirm exclusion zones, signage, housekeeping, and public protection around the work area.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="dropZone" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="dropZone" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="dropZone_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+
+          <article class="question-card" data-question="rescuePlan">
+            <div class="question-head">
+              <h4>8. Is the rescue / emergency plan available and understood? *</h4>
+              <span class="risk-tag">Emergency</span>
+            </div>
+            <p>A fallen or suspended worker must be rescued quickly, with roles and communication clearly assigned.</p>
+            <div class="answer-row">
+              <label class="choice yes-choice"><input type="radio" name="rescuePlan" value="yes" required /><span>Yes</span></label>
+              <label class="choice no-choice"><input type="radio" name="rescuePlan" value="no" /><span>No</span></label>
+            </div>
+            <label class="field comment-field hidden">
+              <span>Corrective Action / Comment *</span>
+              <textarea name="rescuePlan_comment" placeholder="Explain the problem and action required"></textarea>
+            </label>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Section C</span>
+            <h3>Supporting Records</h3>
+          </div>
+          <span class="panel-pill">Optional + Notes</span>
+        </div>
+        <div class="form-grid one-col">
+          <label class="field">
+            <span>Upload Supporting Photos</span>
+            <input type="file" accept="image/*" capture="environment" >
+          </label>
+          <label class="field">
+            <span>Additional Notes</span>
+            <textarea name="notes" placeholder="Add permit references, special precautions, toolbox talk notes, or observations"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Section D</span>
+            <h3>Authorization & Sign-Off</h3>
+          </div>
+          <span class="panel-pill orange">Final Step</span>
+        </div>
+
+        <div class="form-grid one-col">
+          <label class="field">
+            <span>Type Full Name as Digital Sign-Off *</span>
+            <input type="text" name="typedName" required placeholder="Type full name" />
+          </label>
+
+          <div class="signature-wrap">
+            <div class="signature-top">
+              <span>Signature Area</span>
+              <div class="signature-actions">
+                <button class="ghost-btn" type="button" id="clearSignature">Clear Signature</button>
+              </div>
+            </div>
+            <canvas id="signaturePad" width="800" height="240"></canvas>
+            <p class="signature-note">Use your finger, mouse, or stylus to sign here.</p>
+          </div>
+
+          <label class="check-affirm">
+            <input type="checkbox" name="confirmAccuracy" required />
+            <span>I confirm that the information above is accurate and that the task has been reviewed before work begins. *</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel glass panel-span-2 final-panel">
+        <div class="final-grid">
+          <div>
+            <span class="eyebrow">Live result</span>
+            <h3 id="finalDecision">Authorization Pending</h3>
+            <p id="decisionText">Complete the checklist to determine whether the task is ready for authorization.</p>
+          </div>
+          <div class="final-actions">
+            <button type="button" class="ghost-btn" id="resetBtn">Reset Form</button>
+            <button type="submit" class="primary-btn" id="submitBtn">Authorize Checklist</button>
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

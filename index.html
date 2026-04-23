@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Test Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .test-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .test-card {
+      background: rgba(22, 28, 38, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      border-radius: 26px;
+      padding: 28px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    .test-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .test-link {
+      display: inline-block;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      box-shadow: 0 12px 26px rgba(255, 106, 0, 0.25);
+    }
+
+    .test-link.secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .test-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .checklist-preview-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .muted-copy {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="test-shell">
+    <section class="test-card">
+      <span class="eyebrow">Testing page</span>
+      <h1 style="margin: 10px 0 8px;">Working at Heights Checklist Test</h1>
+      <p class="muted-copy">
+        This is a simple testing page to confirm that your <strong>Pre-Work Authorization Checklist</strong>
+        opens correctly, uses the exact same styling, and returns to this page using the back button.
+      </p>
+
+      <div class="test-actions">
+        <a href="pre-work-authorization.html" class="test-link">Open Pre-Work Authorization Checklist</a>
+        <a href="javascript:location.reload()" class="test-link secondary">Refresh Test Page</a>
+      </div>
+    </section>
+
+    <section class="test-grid">
+      <article class="test-card">
+        <span class="eyebrow">What to test</span>
+        <h2 style="margin: 10px 0 12px;">Checklist behavior</h2>
+        <ul class="checklist-preview-list">
+          <li>Checklist opens correctly</li>
+          <li>Back button returns to this page</li>
+          <li>Progress bar updates live</li>
+          <li>Yes / No buttons work</li>
+          <li>Comment fields appear when “No” is selected</li>
+          <li>Signature pad works</li>
+          <li>Download Summary button works</li>
+          <li>Form looks correct on phone and desktop</li>
+        </ul>
+      </article>
+
+      <article class="test-card">
+        <span class="eyebrow">Current test file</span>
+        <h2 style="margin: 10px 0 12px;">Linked checklist</h2>
+        <p class="muted-copy">
+          Pre-Work Authorization Checklist
+        </p>
+        <p class="muted-copy">
+          Once this works, you can duplicate the same structure for:
+        </p>
+        <ul class="checklist-preview-list">
+          <li>PPE Inspection Checklist</li>
+          <li>Fall Arrest Equipment Checklist</li>
+          <li>Ladder Safety Checklist</li>
+          <li>Scaffold Inspection Checklist</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
